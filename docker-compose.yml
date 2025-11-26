@@ -1,0 +1,59 @@
+version: "3.9"
+
+services:
+  # 🔐 Auth Service
+  auth-service:
+    build: ./auth-service
+    container_name: auth-service
+    ports:
+      - "5001:5001"
+    environment:
+      - NODE_ENV=production
+
+  # 📜 Logs Service
+  logs-service:
+    build: ./logs-service
+    container_name: logs-service
+    ports:
+      - "5002:5002"
+    environment:
+      - NODE_ENV=production
+
+  # 📊 Metrics Service
+  metrics-service:
+    build: ./metrics-service
+    container_name: metrics-service
+    ports:
+      - "5003:5003"
+    environment:
+      - NODE_ENV=production
+
+  # ❤️ Health Service
+  health-service:
+    build: ./health-service
+    container_name: health-service
+    ports:
+      - "5004:5004"
+    environment:
+      - NODE_ENV=production
+
+  # 🌐 API Gateway
+  api-gateway:
+    build: ./api-gateway-service
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - auth-service
+      - logs-service
+      - metrics-service
+      - health-service
+
+  # 🎨 Frontend (React)
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api-gateway

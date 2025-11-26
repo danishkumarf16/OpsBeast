@@ -1,0 +1,27 @@
+
+[
+  {
+    "timestamp": "2025-11-23T19:50:00Z",
+    "service": "FundsTransferService",
+    "level": "ERROR",
+    "code": "20",
+    "message": "Transaction Not Allowed",
+    "env": "PROD"
+  },
+  {
+    "timestamp": "2025-11-23T19:48:20Z",
+    "service": "AuthService",
+    "level": "INFO",
+    "code": null,
+    "message": "Login successful",
+    "env": "UAT"
+  },
+  {
+    "timestamp": "2025-11-23T19:47:00Z",
+    "service": "FundsTransferService",
+    "level": "WARN",
+    "code": "RATE_LIMIT",
+    "message": "Throttling applied",
+    "env": "PROD"
+  }
+]
